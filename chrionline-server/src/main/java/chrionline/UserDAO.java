@@ -162,7 +162,22 @@ public class UserDAO {
         }
     }
 
-    /** Construit un {@link User} depuis une ligne courante du {@link ResultSet}. */
+    
+
+    /** Retourne la clé publique PEM de l'admin pour le challenge-response, ou {@code null} si absente. */
+    public String findAdminPublicKeyPem(int idUser) throws SQLException {
+        String query = "SELECT admin_public_key_pem FROM user WHERE id_user = ?";
+        try (PreparedStatement statement = connexion.prepareStatement(query)) {
+            statement.setInt(1, idUser);
+            try (ResultSet rs = statement.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("admin_public_key_pem");
+                }
+            }
+        }
+        return null;
+    }
+/** Construit un {@link User} depuis une ligne courante du {@link ResultSet}. */
     private static User mapUser(ResultSet rs) throws SQLException {
         return new User(
                 rs.getInt("id_user"),

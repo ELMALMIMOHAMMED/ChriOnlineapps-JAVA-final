@@ -4,6 +4,7 @@ import chrionline.BaseDonnees;
 import common.Message;
 import common.JsonUtil;
 import services.AccountDeletionService;
+import services.AdminChallengeAuthService;
 import services.AuthService;
 import services.CommandeService;
 import services.EmailVerificationService;
@@ -58,6 +59,12 @@ public class RequestRouter {
 
                 case "REGISTER":
                     return AuthService.register(message);
+
+                case "ADMIN_AUTH_CHALLENGE":
+                    return AdminChallengeAuthService.issueChallenge(message);
+
+                case "ADMIN_AUTH_VERIFY":
+                    return AdminChallengeAuthService.verifySignature(message);
 
                 case "FORGOT_PASSWORD":
                     return PasswordResetService.forgotPassword(message);
